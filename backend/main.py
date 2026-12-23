@@ -15,7 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from database import init_db
-from routers import students, disciplines, results, auswertung
+from routers import students, disciplines, results, auswertung, wettkampf
 
 # Port and DB path are injected by Electron via environment variables
 PORT = int(os.environ.get("SPORTFEST_PORT", 8080))
@@ -40,6 +40,7 @@ app.include_router(students.router)
 app.include_router(disciplines.router)
 app.include_router(results.router)
 app.include_router(auswertung.router)
+app.include_router(wettkampf.router)
 
 # Serve the bundled React build (present in the packaged binary)
 _static = _MEIPASS / "static"

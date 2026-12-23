@@ -104,6 +104,44 @@ def init_db():
                 UNIQUE(student_id, discipline_id)
             )
         """)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS wettkampf (
+                id          SERIAL PRIMARY KEY,
+                title       TEXT NOT NULL,
+                description TEXT,
+                type        TEXT NOT NULL,
+                status      TEXT NOT NULL DEFAULT 'draft',
+                win_points  INTEGER NOT NULL,
+                draw_points INTEGER NOT NULL,
+                loss_points INTEGER NOT NULL,
+                wertungen   JSONB NOT NULL,
+                result      JSONB
+            )
+        """)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS wettkampf_team (
+                id           SERIAL PRIMARY KEY,
+                wettkampf_id INTEGER NOT NULL REFERENCES wettkampf(id) ON DELETE CASCADE,
+                name         TEXT NOT NULL,
+                klasse       TEXT,
+                gruppe       TEXT,
+                gender       TEXT CHECK(gender IN ('m','f'))
+            )
+        """)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS wettkampf_match (
+                id           SERIAL PRIMARY KEY,
+                wettkampf_id INTEGER NOT NULL REFERENCES wettkampf(id) ON DELETE CASCADE,
+                round_number INTEGER NOT NULL,
+                match_number INTEGER NOT NULL,
+                p1_id        INTEGER REFERENCES wettkampf_team(id) ON DELETE CASCADE,
+                p2_id        INTEGER REFERENCES wettkampf_team(id) ON DELETE CASCADE,
+                winner_id    INTEGER REFERENCES wettkampf_team(id) ON DELETE CASCADE,
+                score_p1     TEXT,
+                score_p2     TEXT,
+                is_draw      BOOLEAN NOT NULL DEFAULT FALSE
+            )
+        """)
         conn.executemany(
             "INSERT INTO disciplines(id, name) VALUES (%s, %s) ON CONFLICT DO NOTHING",
             [("sprint", "Sprint"), ("ausdauerlauf", "Ausdauerlauf"),

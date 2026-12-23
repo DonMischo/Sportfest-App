@@ -7,23 +7,23 @@ function MedalIcon({ rank }) {
   if (rank === 1) return <span className="medal-1">🥇</span>;
   if (rank === 2) return <span className="medal-2">🥈</span>;
   if (rank === 3) return <span className="medal-3">🥉</span>;
-  return null;
+  return rank;
 }
 
-function Toggle({ value, onChange }) {
+function Toggle({ value, onChange, labels }) {
   return (
     <div className="toggle-wrap">
       <button
         className={`toggle-btn ${!value ? "active" : ""}`}
         onClick={() => onChange(false)}
       >
-        Nach Jahrgang
+        {labels[0]}
       </button>
       <button
         className={`toggle-btn ${value ? "active" : ""}`}
         onClick={() => onChange(true)}
       >
-        Gesamt
+        {labels[1]}
       </button>
     </div>
   );
@@ -157,27 +157,77 @@ function DisziplinRanking({ data, overall }) {
   );
 }
 
+function KlassenRanking({ data }) {
+  if (data.length === 0) return <div className="alert alert-info">Keine Ergebnisse vorhanden.</div>;
+  const jahrgaenge = [...new Set(data.map((k) => k.jahrgang))];
+  return (
+    <>
+      <p style={{ color: "var(--muted)", marginBottom: 16, lineHeight: 1.6 }}>
+        Punkte aller Schüler einer Klasse, zum Durchschnitt aller Klassen hin ausgeglichen
+        (kleine Klassen stärker als große) und durch 10 geteilt.
+      </p>
+      {jahrgaenge.map((jg) => (
+        <div key={jg} className="rank-group">
+          <div className="rank-group-title">Jahrgang {jg}</div>
+          <div className="card" style={{ padding: 0 }}>
+            <table className="rank-table">
+              <thead>
+                <tr>
+                  <th style={{ width: 36 }}>#</th>
+                  <th>Klasse</th>
+                  <th>Schüler</th>
+                  <th>DLV-Punkte</th>
+                  <th>Wertung</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.filter((k) => k.jahrgang === jg).map((k) => (
+                  <tr key={k.klasse}>
+                    <td><MedalIcon rank={k.platz} /></td>
+                    <td><strong>{k.klasse}</strong></td>
+                    <td>{k.teilnehmer}</td>
+                    <td style={{ color: "var(--muted)" }}>{k.summe}</td>
+                    <td className="points">{k.wertung}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))}
+    </>
+  );
+}
+
+const TITEL = { gesamt: "Gesamt-Ranking", disziplin: "Disziplin-Ranking", klassen: "Klassen-Ranking" };
+
 export default function Auswertung({ mode }) {
   const [data, setData]       = useState([]);
   const [loading, setLoading] = useState(true);
   const [overall, setOverall] = useState(false);
+  const [alle, setAlle]       = useState(false);
 
   useEffect(() => {
     setLoading(true);
     const req = mode === "gesamt"
-      ? api.getGesamt()
-      : api.getDisziplin(overall);
+      ? api.getGesamt(alle)
+      : mode === "klassen"
+        ? api.getKlassenRanking()
+        : api.getDisziplin(overall);
     req.then(setData).finally(() => setLoading(false));
-  }, [mode, overall]);
+  }, [mode, overall, alle]);
 
   return (
     <div>
       <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 20 }}>
         <div className="page-title" style={{ marginBottom: 0 }}>
-          {mode === "gesamt" ? "Gesamt-Ranking" : "Disziplin-Ranking"}
+          {TITEL[mode]}
         </div>
         {mode === "disziplin" && (
-          <Toggle value={overall} onChange={setOverall} />
+          <Toggle value={overall} onChange={setOverall} labels={["Nach Jahrgang", "Gesamt"]} />
+        )}
+        {mode === "gesamt" && (
+          <Toggle value={alle} onChange={setAlle} labels={["Top 3", "Alle"]} />
         )}
       </div>
 
@@ -185,7 +235,9 @@ export default function Auswertung({ mode }) {
         ? <div className="spinner" />
         : mode === "gesamt"
           ? <GesamtRanking data={data} />
-          : <DisziplinRanking data={data} overall={overall} />}
+          : mode === "klassen"
+            ? <KlassenRanking data={data} />
+            : <DisziplinRanking data={data} overall={overall} />}
     </div>
   );
 }

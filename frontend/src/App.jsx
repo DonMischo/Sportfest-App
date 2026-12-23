@@ -3,6 +3,7 @@ import { api } from "./api.js";
 import Setup from "./components/Setup/Setup.jsx";
 import KlasseView from "./components/Results/KlasseView.jsx";
 import Auswertung from "./components/Auswertung/Auswertung.jsx";
+import Wettkampf from "./components/Wettkampf/Wettkampf.jsx";
 
 export default function App() {
   const [view, setView]           = useState({ type: "setup" });
@@ -79,6 +80,22 @@ export default function App() {
           >
             Disziplin-Ranking
           </button>
+          <button
+            className={`sidebar-item ${isActive("auswertung", "klassen") ? "active" : ""}`}
+            onClick={() => setView({ type: "auswertung", payload: "klassen" })}
+          >
+            Klassen-Ranking
+          </button>
+        </div>
+
+        <div className="sidebar-section">
+          <div className="sidebar-section-title">Wettkämpfe</div>
+          <button
+            className={`sidebar-item ${view.type === "wettkampf" ? "active" : ""}`}
+            onClick={() => setView({ type: "wettkampf" })}
+          >
+            Turniere
+          </button>
         </div>
       </aside>
 
@@ -86,7 +103,14 @@ export default function App() {
       <main className="main">
         {view.type === "setup" && <Setup onImport={refresh} />}
         {view.type === "klasse" && <KlasseView klasse={view.payload} />}
-        {view.type === "auswertung" && <Auswertung mode={view.payload} />}
+        {view.type === "auswertung" && <Auswertung key={view.payload} mode={view.payload} />}
+        {view.type === "wettkampf" && (
+          <Wettkampf
+            seite={view.payload}
+            onSeite={(payload) => setView({ type: "wettkampf", payload })}
+            klassen={klassen.map((k) => k.klasse)}
+          />
+        )}
       </main>
     </div>
   );

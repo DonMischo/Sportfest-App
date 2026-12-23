@@ -12,8 +12,14 @@ Erfasst Leistungen in Sprint, Ausdauerlauf, Weitsprung und Ballwurf, berechnet a
 - **Disziplinen wählen** — Sprint, Ausdauerlauf, Weitsprung, Ballwurf per Checkbox aktivierbar
 - **Klassenansicht** — Ergebnisse je Klasse erfassen, getrennt nach männlich/weiblich, auto-gespeichert
 - **Sortierung** — Tabelle per Klick nach Gesamtpunkten sortieren
-- **Auswertung Gesamt** — Top 3 je Jahrgang und Geschlecht
+- **Auswertung Gesamt** — Top 3 je Jahrgang und Geschlecht, umschaltbar auf alle Schüler
 - **Auswertung Disziplin** — Top 3 je Disziplin, umschaltbar zwischen *Nach Jahrgang* und *Gesamt*
+- **Klassen-Ranking** — DLV-Punkte je Klasse, nach Klassengröße ausgeglichen, Plätze je Jahrgang
+- **Wettkämpfe** — Turniere als K.O., Jeder gegen Jeden oder Paarungsturnier
+  - Teams aus Klassen (gesamt, ♂, ♀), Lehrerteam oder freie Namen, auf Wunsch in Gruppen
+  - Spielwertung wählbar (Fußball, Klassisch, Tennis, eigene)
+  - mehrere Wertungen zugleich (Gesamt, Gruppe, Klassenstufe, je auch ♂/♀), jede mit eigenen Punkten je Platz
+  - Auswertung zum Drucken oder als PDF
 - **DLV-Formeln** korrekt implementiert (Lauf h, Sprung/Stoß/Wurf) mit automatischem Zuschlag und klassenspezifischen Distanzen/Gewichten
 - **SQLite-Datenbank** — keine externe Datenbank nötig
 - **Windows-Build** — einzelne `.exe` via PyInstaller
@@ -69,6 +75,8 @@ npm run dev
 ```
 
 Frontend läuft auf `http://localhost:5173` (oder nächster freier Port), Backend auf `http://127.0.0.1:8080`.
+
+Tests: `python -m pytest backend/tests`
 
 ---
 

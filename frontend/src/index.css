@@ -153,3 +153,67 @@ input:focus { outline: none; border-color: var(--primary); }
   animation: spin .6s linear infinite; margin: 40px auto;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* Wettkämpfe */
+select {
+  border: 1px solid var(--border); border-radius: 5px;
+  padding: 5px 8px; font-size: 13px; background: var(--surface);
+}
+.btn:disabled, .chip:disabled { opacity: .45; cursor: default; }
+.btn-link { background: none; border: none; cursor: pointer; font-size: 13px; color: var(--muted); padding: 0; }
+.btn-link:hover { color: var(--primary); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.stack .card + .card { margin-top: 0; }
+.hint { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.field-label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; }
+.num { text-align: center; }
+input.num[type="number"] { width: 68px; text-align: center; }
+.badge-draft    { background: var(--primary-light); color: #1d4ed8; }
+.badge-active   { background: #dcfce7; color: #166534; }
+.badge-finished { background: var(--bg); color: var(--muted); }
+.chip {
+  padding: 4px 11px; border-radius: 99px; border: 1px solid var(--border);
+  background: var(--surface); font-size: 12px; cursor: pointer; color: var(--text);
+}
+.chip.on { background: var(--primary-light); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+.tile {
+  text-align: left; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); cursor: pointer; font-size: 13px; color: var(--text);
+}
+.tile.on { border-color: var(--primary); background: var(--primary-light); }
+.tile strong { display: block; margin-bottom: 2px; }
+.box { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+.klick { cursor: pointer; }
+.progress { flex: 1; height: 8px; border-radius: 99px; background: var(--border); overflow: hidden; }
+.progress div { height: 100%; background: #16a34a; }
+
+.match {
+  display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin-bottom: 6px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+}
+.match.offen { border-color: var(--primary); }
+.match .team { flex: 1; font-weight: 500; }
+.match .team:first-child { text-align: right; }
+.match .stand { width: 80px; text-align: center; color: var(--muted); font-size: 12px; }
+.sieger { color: #166534; font-weight: 700; }
+
+.bracket { display: flex; gap: 28px; overflow-x: auto; padding-bottom: 8px; }
+.bracket-runde { display: flex; flex-direction: column; min-width: 190px; }
+.bracket-spiele { flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: 10px; }
+.bracket-match { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.bracket-match.offen { border-color: var(--primary); }
+.bracket-match > div { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; }
+.bracket-match > div + div { border-top: 1px solid var(--border); }
+
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; z-index: 10; }
+.modal { width: 380px; max-width: calc(100vw - 32px); }
+
+@media print {
+  .sidebar, .no-print { display: none !important; }
+  body { background: #fff; }
+  .layout { display: block; height: auto; }
+  .main { overflow: visible; padding: 0; }
+  .card { box-shadow: none; break-inside: avoid; }
+}
